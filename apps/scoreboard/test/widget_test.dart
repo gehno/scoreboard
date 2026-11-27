@@ -28,6 +28,32 @@ class _RecordingOutput extends NoDisplayOutput {
   void show(DisplayMessage message) => latest = message;
 }
 
+class _BrowserOutput implements DisplayOutput {
+  _BrowserOutput({this.blocked = false});
+
+  final bool blocked;
+  bool opened = false;
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  int monitorCount() => 1;
+
+  @override
+  Future<void> open({int? monitor}) {
+    opened = true;
+    if (blocked) throw const DisplayOpenException();
+    return Future.value();
+  }
+
+  @override
+  void show(DisplayMessage message) {}
+
+  @override
+  Future<void> dispose() async {}
+}
+
 void _useLargeWindow(WidgetTester tester) {
   tester.view.physicalSize = const Size(1600, 1000);
   tester.view.devicePixelRatio = 1;
@@ -35,6 +61,39 @@ void _useLargeWindow(WidgetTester tester) {
 }
 
 void main() {
+  testWidgets('opens a synchronous display directly on tap', (tester) async {
+    _useLargeWindow(tester);
+    final output = _BrowserOutput();
+    await tester.pumpWidget(
+      OperatorApp(
+        settings: AppSettings(),
+        layouts: LayoutRepository(MemoryStorage()),
+        output: output,
+      ),
+    );
+
+    await tester.tap(find.byIcon(Icons.tv));
+    expect(output.opened, isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('reports a blocked display popup', (tester) async {
+    _useLargeWindow(tester);
+    final output = _BrowserOutput(blocked: true);
+    await tester.pumpWidget(
+      OperatorApp(
+        settings: AppSettings(),
+        layouts: LayoutRepository(MemoryStorage()),
+        output: output,
+      ),
+    );
+
+    await tester.tap(find.byIcon(Icons.tv));
+    await tester.pump();
+    expect(find.textContaining('Allow pop-ups'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('operator updates scoreboard preview', (tester) async {
     _useLargeWindow(tester);
 

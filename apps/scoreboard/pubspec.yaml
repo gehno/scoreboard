@@ -19,6 +19,7 @@ dependencies:
   intl: any
   flutter_svg: ^2.5.1
   material_ui: ^1.1.0
+  web: ^1.1.2
   scoreboard_core:
     path: ../../packages/scoreboard_core
 

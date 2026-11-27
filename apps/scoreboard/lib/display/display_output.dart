@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:scoreboard_core/scoreboard_core.dart';
 
 /// Where the operator sends the scoreboard to; hides how a display is
@@ -5,7 +7,7 @@ import 'package:scoreboard_core/scoreboard_core.dart';
 abstract interface class DisplayOutput {
   bool get isAvailable;
 
-  Future<int> monitorCount();
+  FutureOr<int> monitorCount();
 
   /// Opens the display, fullscreen on [monitor] (0-based) when given.
   Future<void> open({int? monitor});
@@ -13,6 +15,11 @@ abstract interface class DisplayOutput {
   void show(DisplayMessage message);
 
   Future<void> dispose();
+}
+
+/// The browser refused to open a display window.
+class DisplayOpenException implements Exception {
+  const DisplayOpenException();
 }
 
 /// Used where no display output exists (tests and unsupported platforms).

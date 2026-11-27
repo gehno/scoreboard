@@ -43,6 +43,7 @@
   "showScoreboardOnWhichMonitor": "Auf welchem Monitor anzeigen?",
   "monitorN": "Monitor {n}",
   "displayOutputIsNotAvailableOnThisPlatform": "Die Anzeige ist auf dieser Plattform nicht verfügbar.",
+  "displayWindowBlocked": "Das Anzeigefenster konnte nicht geöffnet werden. Erlaube Pop-ups für diese Website und versuche es erneut.",
   "ok": "OK",
   "cancel": "Abbrechen",
   "teamNames": "Teamnamen",
