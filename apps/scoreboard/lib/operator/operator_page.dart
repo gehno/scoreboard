@@ -284,13 +284,18 @@ class _OperatorPageState extends State<OperatorPage> {
       return;
     }
     int? monitor;
-    final count = await output.monitorCount();
+    final monitorCount = output.monitorCount();
+    final count = monitorCount is int ? monitorCount : await monitorCount;
     if (count > 1) {
       if (!mounted) return;
       monitor = await pickMonitor(context, count);
       if (monitor == null) return;
     }
-    await output.open(monitor: monitor);
+    try {
+      await output.open(monitor: monitor);
+    } on DisplayOpenException {
+      if (mounted) _showMessage(context.l10n.displayWindowBlocked);
+    }
   }
 
   void _showMessage(String text) => ScaffoldMessenger.of(context).showSnackBar(

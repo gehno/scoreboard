@@ -64,6 +64,7 @@
     }
   },
   "displayOutputIsNotAvailableOnThisPlatform": "Display output is not available on this platform.",
+  "displayWindowBlocked": "Could not open the display. Allow pop-ups for this site and try again.",
   "ok": "OK",
   "cancel": "Cancel",
   "teamNames": "Team names",

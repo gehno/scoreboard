@@ -41,8 +41,11 @@ GTK 3 and other system libraries linked by the build.
 ## Web demo
 The browser version is a preview of the operator UI and its scoreboard. Match
 controls, settings and the layout editor work in memory; changes are lost on
-reload. The separate display window, local image files and backup import/export
-are unavailable.
+reload. The TV button opens a synchronized display tab without a server. Drag
+the tab into a separate window on the external monitor and use F11 or double-click
+the display for fullscreen. Allow pop-ups if the browser blocks it. Keep the
+operator tab open; browser background throttling can delay display updates.
+Local image files and backup import/export are unavailable.
 
 To build static files for a GitHub project site:
 
@@ -83,10 +86,11 @@ settings and visibility must permit deployment.
   - `lib/editor/`: layout editor.
   - `lib/settings/`: settings pages and persistence.
   - `lib/match/`: match session state.
-  - `lib/display/` and `lib/scoreboard/`: display window and renderer.
+  - `lib/display/`: shared display interface and desktop/web implementations.
+  - `lib/scoreboard/`: scoreboard renderer.
   - `lib/l10n/`: ARB translations and localized model labels.
   - `lib/storage/`: storage code.
-  - `lib/platform/`: the code that touches the OS (files, windows, sockets, processes), behind the `AppStorage` and `DisplayOutput` interfaces.
+  - `lib/platform/`: platform startup and OS integration for files and windows.
 - `.github/`: CI/release workflow and the release notes script.
 
 The app version and author are defined only in `apps/scoreboard/pubspec.yaml`.
@@ -107,6 +111,7 @@ macOS, Android and iOS are not supported. Platform-specific code is in
 ```
 cd packages/scoreboard_core && dart analyze --fatal-infos && dart test
 cd apps/scoreboard && flutter analyze && flutter test
+cd apps/scoreboard && flutter test --platform chrome test/web_display_browser_test.dart
 ```
 
 ## Localization
@@ -147,6 +152,7 @@ This table lists direct dependencies only. Transitive dependencies are pinned in
 | [flutter_localizations](https://api.flutter.dev/flutter/flutter_localizations/) | app | Flutter localization support | BSD-3-Clause |
 | [intl](https://pub.dev/packages/intl) | app | Message formatting and plurals | BSD-3-Clause |
 | [material_ui](https://pub.dev/packages/material_ui) | app | Material widgets and localizations | BSD-3-Clause |
+| [web](https://pub.dev/packages/web) | app | Browser APIs for the display tab | BSD-3-Clause |
 | [archive](https://pub.dev/packages/archive) | app | Zip export/import of settings and layouts | MIT |
 | [flutter_svg](https://pub.dev/packages/flutter_svg) | app | Renders SVG team logos | MIT |
 | [flutter_lints](https://pub.dev/packages/flutter_lints) | app (dev) | Lint rules | BSD-3-Clause |

@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:scoreboard_core/scoreboard_core.dart';
 
-import '../display/display_output.dart';
+import '../../platform/window_control.dart';
+import '../display_output.dart';
 import 'display_connection.dart';
-import 'window_control.dart';
 
 /// Desktop display: a second instance of this app, started as a child
 /// process, that receives the scoreboard over a loopback WebSocket.

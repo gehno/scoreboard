@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app/operator_app.dart';
-import '../display/display_app.dart';
+import '../display/desktop/desktop_display_output.dart';
+import '../display/desktop/display_app.dart';
 import '../settings/app_settings.dart';
 import '../storage/backup_service.dart';
 import '../storage/layout_repository.dart';
-import 'desktop_display_output.dart';
 import 'file_storage.dart';
 import 'window_backup_files.dart';
 import 'window_control.dart';
