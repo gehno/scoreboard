@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 
-import '../platform/display_connection.dart';
-import '../platform/window_control.dart';
-import '../scoreboard/scoreboard_view.dart';
+import '../../platform/window_control.dart';
+import '../../scoreboard/scoreboard_view.dart';
+import 'display_connection.dart';
 
 /// The scoreboard output, running in its own window. Goes fullscreen on the
 /// chosen monitor; F11 or a double-click toggles, Esc leaves fullscreen. Exits

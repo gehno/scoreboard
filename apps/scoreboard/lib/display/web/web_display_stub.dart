@@ -1,4 +1,4 @@
-import '../display/display_output.dart';
+import '../display_output.dart';
 
 bool startDisplayIfRequested() => false;
 

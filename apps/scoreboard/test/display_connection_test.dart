@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scoreboard_app/platform/display_connection.dart';
+import 'package:scoreboard_app/display/desktop/display_connection.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 
 void main() {

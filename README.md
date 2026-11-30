@@ -86,10 +86,11 @@ settings and visibility must permit deployment.
   - `lib/editor/`: layout editor.
   - `lib/settings/`: settings pages and persistence.
   - `lib/match/`: match session state.
-  - `lib/display/` and `lib/scoreboard/`: display window and renderer.
+  - `lib/display/`: shared display interface and desktop/web implementations.
+  - `lib/scoreboard/`: scoreboard renderer.
   - `lib/l10n/`: ARB translations and localized model labels.
   - `lib/storage/`: storage code.
-  - `lib/platform/`: the code that touches the OS (files, windows, sockets, processes), behind the `AppStorage` and `DisplayOutput` interfaces.
+  - `lib/platform/`: platform startup and OS integration for files and windows.
 - `.github/`: CI/release workflow and the release notes script.
 
 The app version and author are defined only in `apps/scoreboard/pubspec.yaml`.

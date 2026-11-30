@@ -3,7 +3,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scoreboard_app/platform/web_display.dart';
+import 'package:scoreboard_app/display/web/web_display.dart';
 import 'package:scoreboard_app/scoreboard/scoreboard_view.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 

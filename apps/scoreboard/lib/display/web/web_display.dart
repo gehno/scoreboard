@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 import 'package:web/web.dart' as web;
 
-import '../display/display_output.dart';
-import '../scoreboard/scoreboard_view.dart';
+import '../../scoreboard/scoreboard_view.dart';
+import '../display_output.dart';
 
 const _displayParameter = 'scoreboardDisplay';
 const _channelPrefix = 'scoreboard-display-';
